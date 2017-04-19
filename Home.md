@@ -32,4 +32,5 @@ Route::get('/platform/auth/callback','\Overtrue\LaravelWechat\Controllers\Wechat
 ### 配置appid
 * 在header中配置:`APP-ID:xx`
 * 在请求参数中拼接:`?app_id=xxx`
+* url的第一段:[appid].xxx.com
 
