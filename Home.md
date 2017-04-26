@@ -1,8 +1,7 @@
 在完成readme中的配置之后
 
-## 安装
-
-### `php artisan wechat:install`
+###  安装
+`php artisan wechat:install`
 
 ### 数据库,database.php中添加
 ```
