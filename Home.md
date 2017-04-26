@@ -2,33 +2,29 @@
 
 ## 安装
 
-### 创建需要的表
- `php artisan migrate`
+### `php artisan wechat:install`
+
+### 数据库,database.php中添加
+```
+        'wechat_public'=>[
+            'driver' => 'pgsql',
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '5432'),
+            'database' => env('WECAHT_DB_DATABASE', 'forge'),
+            'username' => env('DB_USERNAME', 'forge'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'schema' => 'public',
+            'sslmode' => 'prefer',
+        ]
+```
+
 
 ## 开放平台相关
-### 路由中添加:
-```
-//开放平台回调,接收component_ticket等
-Route::any('/platform/callback', '\Overtrue\LaravelWechat\Controllers\WechatOpenPlatformController@serve');
-//第三方公众号请求授权
-Route::get('/platform/auth', '\Overtrue\LaravelWechat\Controllers\WechatOpenPlatformController@auth');
-//第三方公众号请求授权回调
-Route::get('/platform/auth/callback','\Overtrue\LaravelWechat\Controllers\WechatOpenPlatformController@authCallback');
-```
-### 注册中间件
-```
- "wechat.public_oauth" => \Overtrue\LaravelWechat\Middleware\PublicPlatformOAuthAuthenticate::class,
 
-```
-### 获取微信用户的信息例子
-```
- Route::group(['middleware' => ['wechat.public_oauth']], function ($route) {
-            Route::get('/user1', function () {
-                $user = session('wechat.oauth_user'); // 拿到授权用户资料
-                dd($user);
-            });
-});
-```
+
+
 ### 配置appid
 * 在header中配置:`APP-ID:xx`
 * 在请求参数中拼接:`?app_id=xxx`
