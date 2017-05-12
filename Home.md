@@ -24,8 +24,8 @@
 
 
 
-### 配置appid
-* 在header中配置:`APP-ID:xx`
-* 在请求参数中拼接:`?app_id=xxx`
-* url的第一段:[appid].xxx.com
+### 配置uuid
+* 在header中配置:`UUID:xx`
+* 在请求参数中拼接:`?uuid=xxx`
+
 
